@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bench Tested | A Ghostbusters Podcast</title>
-  <meta name="description" content="A Very Merry GPStar Roundtable comes to Bench Tested December 2, 2026, with a GPStar × Bench Tested giveaway during the episode. See the giveaway teaser and catch up on the latest episode." />
+  <meta name="description" content="A Very Merry GPStar Roundtable comes to Bench Tested December 2, 2026, with a GPStar × Bench Tested giveaway during the episode. Listen to the holiday special and enter the $800 Extreme Kit giveaway December 2–16, 2026." />
   <meta name="theme-color" content="#08090a" />
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2" />
@@ -481,6 +481,29 @@
     .giveaway-section .holiday-date { flex-wrap: wrap; gap: 6px; border-radius: 14px; }
     .giveaway-section figcaption { padding: 14px 8px 6px; color: #fff4da; text-align: center; font-size: .82rem; }
     @media(max-width: 540px) { .giveaway-section { padding: 42px 0; } }
+    /* Shared surfaces and spacing tie the episode, player, and archive together. */
+    :root { --yellow:#e7ca88; --radius:16px; --shadow:none; }
+    body { background:#0b100e; }
+    .holiday-special,.giveaway-section { background:transparent; border-bottom:0; }
+    .holiday-special { padding:64px 0 36px; }
+    .holiday-grid { grid-template-columns:.9fr 1.1fr; gap:40px; }
+    .holiday-special h1 { font-size:clamp(2.5rem,4.5vw,4.4rem); }
+    .holiday-art { border:1px solid var(--line); border-radius:16px; padding:0; background:#050505; box-shadow:none; overflow:hidden; }
+    .holiday-art img { border-radius:0; object-fit:contain; }
+    .giveaway-section { padding:0 0 32px; }
+    .giveaway-panel { display:grid; grid-template-columns:1fr auto; align-items:center; gap:36px; padding:32px; border:1px solid #e7ca8855; border-radius:16px; background:#16251c; }
+    .giveaway-panel h2 { font-size:clamp(1.8rem,3vw,2.6rem); }
+    .giveaway-panel p { line-height:1.6; max-width:760px; }
+    .giveaway-fine { color:var(--muted); font-size:.875rem; margin-bottom:0; }
+    .giveaway-actions { display:grid; gap:12px; }
+    .section,.section-tight { padding:40px 0; }
+    .surface { background:#111a15; border-color:var(--line); box-shadow:none; }
+    .section-head { margin-bottom:28px; }
+    #listen { padding-top:0; }
+    .eyebrow { color:#e7ca88; }
+    .caution-wrap { display:none; }
+    @media(max-width:900px) { .holiday-grid { grid-template-columns:1fr; } .holiday-art { max-width:720px; } .giveaway-panel { grid-template-columns:1fr;gap:20px; } .giveaway-actions { display:flex;flex-wrap:wrap; } }
+    @media(max-width:540px) { .holiday-special { padding:44px 0 28px; } .giveaway-panel { padding:22px; } .section,.section-tight { padding:28px 0; } #listen { padding-top:0; } }
   </style>
 </head>
 <body>
@@ -491,8 +514,8 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#holiday-special">Holiday special</a>
-        <a href="#featured">Noah / Maine</a>
-        <a href="#maine-gallery">Maine photos</a>
+        <a href="#holiday-giveaway">Giveaway</a>
+        <a href="#featured">Past episodes</a>
         <a href="#community-builds">Community builds</a>
         <a href="#listen">Listen</a>
         <a href="#guest-form">Request a guest</a>
@@ -503,52 +526,52 @@
   <main id="top">
 
     <section class="holiday-special roundtable-announcement" id="holiday-special" aria-labelledby="holiday-title">
-      <div class="wrap">
-        <p class="eyebrow">The episode / December 2, 2026</p>
-        <h1 id="holiday-title">A Very Merry<br><span>GPStar Roundtable.</span></h1>
-        <p class="lede">Pull up a chair at the bench for our year-end roundtable discussion with GPStar. A little shop talk, a little holiday spirit, and a giveaway during the episode.</p>
-        <div class="actions"><a class="btn btn-primary" href="#listen">Catch up before the special →</a><a class="btn btn-secondary" href="#holiday-giveaway">See the giveaway teaser ↓</a></div>
-      </div>
-    </section>
-
-    <section class="giveaway-section" id="holiday-giveaway" aria-labelledby="giveaway-title">
       <div class="wrap holiday-grid">
         <div>
-          <p class="eyebrow">The giveaway / GPStar × Bench Tested</p>
-          <h2 id="giveaway-title">One star.<br><span>No limits.</span></h2>
-          <p class="lede">Win a <strong>GPStar Extreme Kit valued at $800</strong>. Listen for the code word during <strong>A Very Merry GPStar Roundtable</strong>, then enter here on Bench Tested.</p>
-          <p class="holiday-date"><span aria-hidden="true">✦</span> During the <time datetime="2026-12-02">December 2, 2026</time> episode</p>
-          <p class="holiday-signoff">Entries open December 2 at 9 a.m. MST and close December 16 at 9 a.m. MST. No purchase necessary. One entry per person. Open to U.S. citizens age 18+ residing in the 50 states or D.C.</p>
-          <div class="actions"><a class="btn btn-primary" href="/giveaway/">Giveaway details &amp; entry</a><a class="btn btn-secondary" href="/giveaway/rules.html">Official Rules</a></div>
+          <p class="eyebrow" id="gpstar-status">Coming December 2 / 9 a.m. MST</p>
+          <h1 id="holiday-title">A Very Merry<br><span>GPStar Roundtable.</span></h1>
+          <p class="lede">Close out the year at the bench with the GPStar crew. Ghostbusters gear, community, holiday shop talk—and a special giveaway for our listeners.</p>
+          <p class="episode-release" id="gpstar-release">Premieres December 2, 2026 at 9 a.m. MST.</p>
+          <div class="actions"><a class="btn btn-primary" id="gpstar-listen" href="#listen">Catch up before the special</a><a class="btn btn-secondary" href="#holiday-giveaway">Explore the giveaway</a></div>
         </div>
-        <figure class="holiday-art"><img src="gpstar-roundtable/holiday-teaser.jpg" width="1280" height="1280" alt="Giveaway teaser: GPStar × Bench Tested. One star. No limits. December 2, 2026." /><figcaption>Giveaway teaser · During the December 2 episode</figcaption></figure>
+        <figure class="holiday-art"><img id="gpstar-promo" src="gpstar-roundtable/episode-coming.jpg" width="1800" height="1362" fetchpriority="high" alt="A Very Merry GPStar Roundtable with the GPStar team and giveaway, coming December 2, 2026" /></figure>
       </div>
     </section>
-
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <img class="hero-logo" src="bench-tested-logo.png" alt="Bench Tested: A Ghostbusters Podcast" />
-          <div class="launch-line" data-release-before="Premieres November 18 / 9 a.m. MST" data-release-after="Latest episode / Out now">Premieres November 18 / 9 a.m. MST</div>
-          <h2>Noah Lewis.<br><span>Maine at the bench.</span></h2>
-          <p class="lede">Noah Lewis and the Maine Ghostbusters join Bench Tested. Get a closer look at the props, the people, and the fun that brings this corner of the Ghostbusters community together.</p>
-          <p class="episode-release">Episode release: <time datetime="2026-11-18T09:00:00-07:00">November 18, 2026 · 9 a.m. MST</time></p>
-          <div class="actions"><a class="btn btn-primary" href="#listen" data-release-before="Listening options →" data-release-after="Listen to the episode →">Listening options →</a><a class="btn btn-secondary" href="#maine-gallery">Explore the Maine gallery</a></div>
+    <section class="giveaway-section" id="holiday-giveaway" aria-labelledby="giveaway-title">
+      <div class="wrap giveaway-panel">
+        <div><p class="eyebrow">The listener giveaway / GPStar × Bench Tested</p><h2 id="giveaway-title">One kit. A whole new build.</h2><p>Win a <strong>GPStar Extreme Kit valued at $800</strong>. Listen for the keyword in the roundtable, then submit your entry online.</p><p id="giveaway-timing">Entries open December 2, 2026 at 9 a.m. MST and close December 16 at 9 a.m. MST.</p><p class="giveaway-fine">No purchase necessary. One entry per person. U.S. citizens age 18+ residing in the 50 states or D.C. Subject to the Official Rules.</p></div>
+        <div class="giveaway-actions"><a class="btn btn-primary" id="giveaway-link" href="/giveaway/">Giveaway details</a><a class="btn btn-secondary" href="/giveaway/rules.html">Official Rules</a></div>
+      </div>
+    </section>
+    <section class="section section-tight" id="listen">
+      <div class="wrap listen-grid">
+        <div class="player-card surface">
+          <p class="eyebrow">Now transmitting</p>
+          <iframe class="spotify-player" data-testid="embed-iframe" title="Bench Tested podcast on Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/show/7xth7akhzUCkKaY6e5sexj?utm_source=generator&amp;si=9ee62729695345de" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
-        <aside class="episode-promo-card surface maine-promo" aria-label="Noah Lewis and the Maine Ghostbusters episode">
-          <div class="promo-art"><img id="maine-promo-art" src="maine-ghostbusters/out-now-fixed.jpg" alt="Bench Tested — out now featuring Noah Lewis and the Maine Ghostbusters" /></div>
-          <div class="promo-info"><div class="promo-copy"><p class="eyebrow" data-release-before="Coming November 18 / 9 a.m. MST" data-release-after="Latest episode / Out now">Coming November 18 / 9 a.m. MST</p><h3>Noah Lewis &amp; the Maine Ghostbusters</h3><p>From the workbench to a night out with the team.</p></div></div>
-          <div class="actions"><a class="btn btn-primary" href="#listen">Listen on Spotify →</a></div>
+        <aside class="listen-side surface">
+          <div>
+            <p class="eyebrow">Listen everywhere</p>
+            <h2>Pick your frequency.</h2>
+            <p>The holiday roundtable arrives December 2 at 9 a.m. MST. Listen here on Spotify or choose your favorite podcast app. Catch up on earlier episodes anytime.</p>
+          </div>
+          <div class="platforms">
+            <a class="platform-link" href="https://podcasts.apple.com/us/podcast/bench-tested-a-ghostbusters-podcast/id1886335915" target="_blank" rel="noreferrer"><span class="platform-icon"></span><span>Apple Podcasts</span></a>
+            <a class="platform-link" href="https://open.spotify.com/show/7xth7akhzUCkKaY6e5sexj" target="_blank" rel="noreferrer"><span class="platform-icon">SP</span><span>Spotify</span></a>
+            <a class="platform-link" href="https://iheart.com/podcast/327389824/" target="_blank" rel="noreferrer"><span class="platform-icon">IH</span><span>iHeartRadio</span></a>
+            <a class="platform-link" href="https://pca.st/nbbf75tk" target="_blank" rel="noreferrer"><span class="platform-icon">PC</span><span>Pocket Casts</span></a>
+            <a class="platform-link" href="https://castbox.fm/vh/7134959" target="_blank" rel="noreferrer"><span class="platform-icon">CB</span><span>Castbox</span></a>
+            <a class="platform-link" href="https://goodpods.com/podcasts/bench-tested-a-ghostbusters-podcast-728553" target="_blank" rel="noreferrer"><span class="platform-icon">GP</span><span>Goodpods</span></a>
+          </div>
         </aside>
       </div>
     </section>
-    <div class="caution-wrap slim" aria-hidden="true"></div>
     <section class="section feature" id="featured">
       <div class="wrap"><div class="feature-grid surface">
         <div class="feature-copy">
-          <p class="eyebrow">At the bench / Noah Lewis &amp; Maine Ghostbusters</p>
+          <p class="eyebrow">Previously at the bench / Noah Lewis &amp; Maine Ghostbusters</p>
           <h2>Made with care.<br>Ready for a call.</h2>
-          <p class="lede">Meet Noah Lewis and the Maine Ghostbusters in this week’s Bench Tested episode.</p>
+          <p class="lede">Revisit our conversation with Noah Lewis and the Maine Ghostbusters.</p>
           <p>Noah shared a look at his gear and the team in action. Explore the close-up prop details, illuminated equipment, community appearances, and Ghostbusters trading cards in the gallery below.</p>
           <p>His trading card picks? Ray Stantz, a PKE meter, and Ghostbusters II. Select the card in the gallery to take a closer look.</p>
           <div class="actions"><a class="btn btn-primary" href="#listen">Listen to Bench Tested →</a><a class="btn btn-secondary" href="#maine-gallery">Noah’s photos &amp; gear →</a></div>
@@ -581,31 +604,8 @@
       </div>
     </dialog>
 
-    <section class="section section-tight" id="listen">
-      <div class="wrap listen-grid">
-        <div class="player-card surface">
-          <p class="eyebrow">Now transmitting</p>
-          <iframe class="spotify-player" data-testid="embed-iframe" title="Bench Tested podcast on Spotify" style="border-radius:12px" src="https://open.spotify.com/embed/show/7xth7akhzUCkKaY6e5sexj?utm_source=generator&amp;si=9ee62729695345de" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
-        <aside class="listen-side surface">
-          <div>
-            <p class="eyebrow">Listen everywhere</p>
-            <h2>Pick your frequency.</h2>
-            <p>Find Noah Lewis and the Maine Ghostbusters in the player from November 18 at 9 a.m. MST, or choose your favorite podcast app below.</p>
-          </div>
-          <div class="platforms">
-            <a class="platform-link" href="https://podcasts.apple.com/us/podcast/bench-tested-a-ghostbusters-podcast/id1886335915" target="_blank" rel="noreferrer"><span class="platform-icon"></span><span>Apple Podcasts</span></a>
-            <a class="platform-link" href="https://open.spotify.com/show/7xth7akhzUCkKaY6e5sexj" target="_blank" rel="noreferrer"><span class="platform-icon">SP</span><span>Spotify</span></a>
-            <a class="platform-link" href="https://iheart.com/podcast/327389824/" target="_blank" rel="noreferrer"><span class="platform-icon">IH</span><span>iHeartRadio</span></a>
-            <a class="platform-link" href="https://pca.st/nbbf75tk" target="_blank" rel="noreferrer"><span class="platform-icon">PC</span><span>Pocket Casts</span></a>
-            <a class="platform-link" href="https://castbox.fm/vh/7134959" target="_blank" rel="noreferrer"><span class="platform-icon">CB</span><span>Castbox</span></a>
-            <a class="platform-link" href="https://goodpods.com/podcasts/bench-tested-a-ghostbusters-podcast-728553" target="_blank" rel="noreferrer"><span class="platform-icon">GP</span><span>Goodpods</span></a>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <div class="caution-wrap slim" aria-hidden="true"></div>
+
 
 <section class="section section-tight" id="guests"><div class="wrap past-compact surface"><p class="eyebrow">Previously at the bench</p><h2>More from the archive.</h2><div class="past-links"><a href="#dc-nyc-feature">D.C. / NYC Ghostbusters →</a><a href="https://podcast.benchtestedpod.com/@benchtestedpod/episodes/building-beyond-the-blueprint-with-the-massachusetts-ghostbusters" target="_blank" rel="noopener noreferrer">Jeff Keenan / Massachusetts Ghostbusters ↗</a><a href="https://podcast.benchtestedpod.com/@benchtestedpod/episodes/building-your-first-ghostbusters-gear-with-stantz-industries" target="_blank" rel="noopener noreferrer">Rhett J. Martin / Stantz Industries ↗</a><a href="https://podcast.benchtestedpod.com/@benchtestedpod/episodes/building-ghostbusters-gear-that-lasts-with-gspropsmith" target="_blank" rel="noopener noreferrer">Grant Smith / GSPropsmith ↗</a><a href="https://podcast.benchtestedpod.com/@benchtestedpod/episodes/building-the-next-generation-of-ghostbusters-gear" target="_blank" rel="noopener noreferrer">Nan Robinson &amp; Phil Goulet ↗</a><a href="https://podcast.benchtestedpod.com/@benchtestedpod" target="_blank" rel="noopener noreferrer">Capital Ghostbusters &amp; all past episodes ↗</a></div></div></section>
 
@@ -635,7 +635,6 @@
     </section>
 
     <!-- Permanent community build archive: preserve this section during episode rotations. -->
-    <div class="caution-wrap slim" aria-hidden="true"></div>
     <section class="section" id="community-builds" aria-labelledby="community-builds-title">
       <div class="wrap">
         <div class="section-head">
@@ -717,7 +716,6 @@
       </div>
     </section>
 
-    <div class="caution-wrap slim" aria-hidden="true"></div>
 
     <section class="section" id="community">
       <div class="wrap">
@@ -795,21 +793,8 @@
     </div>
   </footer>
 
+  <script src="gpstar-release.js" defer></script>
   <script>
-    (() => {
-      const releaseAt = Date.parse('2026-11-18T09:00:00-07:00');
-      function updateRelease() {
-        const released = Date.now() >= releaseAt;
-        document.querySelectorAll('[data-release-before]').forEach(el => {
-          el.textContent = released ? el.dataset.releaseAfter : el.dataset.releaseBefore;
-        });
-
-        return released;
-      }
-      if (!updateRelease()) {
-        const timer = setInterval(() => { if (updateRelease()) clearInterval(timer); }, 1000);
-      }
-    })();
     (() => {
       const allLinks = [...document.querySelectorAll('.guest-photo')];
       let links = [];
